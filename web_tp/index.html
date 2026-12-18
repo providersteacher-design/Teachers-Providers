@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Find experienced home and online tutors for school classes and competitive exams.">
+    <title>Find My Teacher — TEACHER PROVIDER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIGN IN / SIGN UP MODAL ON OPEN -->
+<div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-box">
+        <button type="button" class="modal-close" onclick="closeAuthModal()" aria-label="Close">&times;</button>
+        <h2 id="authTitle">Sign In to TEACHER PROVIDER</h2>
+        <p class="modal-subtitle">Sign in or create an account to save your preferences and apply faster.</p>
+
+        <form id="authForm" onsubmit="handleAuthSubmit(event)">
+            <label for="authName" class="sr-only">Your Full Name</label>
+            <input type="text" id="authName" placeholder="Your Full Name" autocomplete="name" required>
+
+            <label for="authEmail" class="sr-only">Email Address</label>
+            <input type="email" id="authEmail" placeholder="Email Address" autocomplete="email" required>
+
+            <label for="authRole" class="sr-only">Role</label>
+            <select id="authRole" required>
+                <option value="">I am a...</option>
+                <option value="Student / Parent">Student / Parent</option>
+                <option value="Teacher">Teacher</option>
+            </select>
+            <button type="submit">Continue &amp; Sign In</button>
+        </form>
+
+        <button type="button" class="secondary-btn" onclick="closeAuthModal()">Browse Without Signing In</button>
+    </div>
+</div>
+
+<!-- AD INTERSTITIAL MODAL WHEN SWITCHING TO OTHER PAGES -->
+<div id="adModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adTitle">
+    <div class="modal-box ad-box">
+        <span class="ad-badge">Sponsored Ad</span>
+        <h2 id="adTitle">Boost Your Exam Prep with Top Mentors</h2>
+        <p class="modal-subtitle">
+            Get structured weekly study plans, subject doubt-clearing, and practice sets for school classes and competitive exams.
+        </p>
+        <div class="ad-banner">
+            <strong>Featured Offer:</strong> Free Demo Tuition &amp; Study Roadmap — Contact WhatsApp: 9934204949
+        </div>
+        <div class="ad-actions">
+            <button type="button" id="continueToPageBtn">Open Page Now</button>
+        </div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="main-header">
+    <img src="assets/logo.png" alt="Find My Teacher Logo" class="main-logo">
+    <h1>TEACHER PROVIDER</h1>
+    <p>Find the Best Teacher for Your Future</p>
+    <div id="userBadge" class="user-badge hidden" aria-live="polite"></div>
+</header>
+
+<!-- TOP NAVIGATION -->
+<nav aria-label="Main Navigation">
+    <a href="#home" data-page="home" class="nav-link active" onclick="navigateToPage('home', event)">Home</a>
+    <a href="#teachers" data-page="teachers" class="nav-link" onclick="navigateToPage('teachers', event)">All Teachers</a>
+    <a href="#teacherRegister" data-page="teacherRegister" class="nav-link" onclick="navigateToPage('teacherRegister', event)">Teacher Apply</a>
+    <a href="#apply" data-page="apply" class="nav-link" onclick="navigateToPage('apply', event)">Student Apply</a>
+    <a href="#terms" data-page="terms" class="nav-link" onclick="navigateToPage('terms', event)">Terms &amp; Conditions</a>
+</nav>
+
+<!-- HOME SECTION -->
+<section id="home" class="page-view active-view">
+    <h2>Welcome to Find My Teacher</h2>
+    <p>
+        Find experienced teachers for school subjects,
+        competitive exams and private tuition.
+    </p>
+    <label for="search" class="sr-only">Search teachers</label>
+    <input type="search"
+           id="search"
+           placeholder="Search by subject, class, teacher name or location..."
+           oninput="searchTeachers()">
+</section>
+
+<!-- ALL TEACHERS SECTION -->
+<section id="teachers" class="page-view hidden">
+    <h2>All Teachers</h2>
+
+    <div class="cards" id="teacherList">
+        <div class="card">
+            <img src="assets/shubhash.png" alt="Shubhash Teacher" class="teacher-image" loading="lazy">
+            <h3>Shubhash</h3>
+            <p><b>Qualification:</b> M.Sc. Mathematics</p>
+            <p><b>Subject:</b> Maths</p>
+            <p><b>Classes:</b> 6th to 12th</p>
+            <p><b>Experience:</b> 20 Years</p>
+            <p><b>Location:</b> Mohanpur</p>
+            <p><b>Fees:</b> &#8377;1000 / Month</p>
+            <button type="button" onclick="selectTeacher('Shubhash')">Apply Now</button>
+        </div>
+
+        <div class="card">
+            <img src="assets/arun.png" alt="Arun Teacher" class="teacher-image" loading="lazy">
+            <h3>Arun</h3>
+            <p><b>Qualification:</b> IAS</p>
+            <p><b>Subject:</b> SST</p>
+            <p><b>Classes:</b> 6th to 12th</p>
+            <p><b>Experience:</b> 5 Years</p>
+            <p><b>Location:</b> West Bengal</p>
+            <p><b>Fees:</b> &#8377;1000 / Month</p>
+            <button type="button" onclick="selectTeacher('Arun')">Apply Now</button>
+        </div>
+
+        <div class="card">
+            <img src="assets/logo.png" alt="Bishal Mishra Teacher" class="teacher-image" loading="lazy">
+            <h3>Bishal Mishra</h3>
+            <p><b>Qualification:</b> B.Ed.</p>
+            <p><b>Subject:</b> Science</p>
+            <p><b>Classes:</b> 6th to 10th</p>
+            <p><b>Experience:</b> 5 Years</p>
+            <p><b>Location:</b> Maniyarpur</p>
+            <p><b>Fees:</b> &#8377;1000 / Month</p>
+            <button type="button" onclick="selectTeacher('Bishal Mishra')">Apply Now</button>
+        </div>
+
+        <div class="card">
+            <img src="assets/default-teacher.png" alt="Manish Kumar Teacher" class="teacher-image" loading="lazy">
+            <h3>Manish Kumar</h3>
+            <p><b>Qualification:</b> M.A. English</p>
+            <p><b>Subject:</b> English</p>
+            <p><b>Classes:</b> 1st to 12th</p>
+            <p><b>Experience:</b> 25 Years</p>
+            <p><b>Location:</b> Desari</p>
+            <p><b>Fees:</b> &#8377;2000 / Month</p>
+            <button type="button" onclick="selectTeacher('Manish Kumar')">Apply Now</button>
+        </div>
+
+        <div class="card">
+            <img src="assets/logo.png" alt="Puja Teacher" class="teacher-image" loading="lazy">
+            <h3>Puja</h3>
+            <p><b>Qualification:</b> 12th+ NTT ECCE</p>
+            <p><b>Subject:</b> Child Subject</p>
+            <p><b>Classes:</b> Nursery Teacher (NTT)</p>
+            <p><b>Experience:</b> 1 Year</p>
+            <p><b>Location:</b> Desari</p>
+            <p><b>Fees:</b> &#8377;500 / Month</p>
+            <button type="button" onclick="selectTeacher('Puja')">Apply Now</button>
+        </div>
+
+        <div class="card">
+            <img src="assets/logo.png" alt="Sagorika Teacher" class="teacher-image" loading="lazy">
+            <h3>Sagorika</h3>
+            <p><b>Qualification:</b> B.A. English + B.Ed.</p>
+            <p><b>Subject:</b> English</p>
+            <p><b>Classes:</b> 5 to 10</p>
+            <p><b>Experience:</b> 7 Years</p>
+            <p><b>Location:</b> Maniyarpur</p>
+            <p><b>Fees:</b> &#8377;5000 / Month</p>
+            <button type="button" onclick="selectTeacher('Sagorika')">Apply Now</button>
+        </div>
+
+        <div class="card">
+            <img src="assets/default-teacher.png" alt="Homa Bano Teacher" class="teacher-image" loading="lazy">
+            <h3>Homa Bano</h3>
+            <p><b>Qualification:</b> B.A. Urdu + B.Ed.</p>
+            <p><b>Subject:</b> Urdu</p>
+            <p><b>Classes:</b> 1 to 10</p>
+            <p><b>Experience:</b> 15 Years</p>
+            <p><b>Location:</b> Maniyarpur</p>
+            <p><b>Fees:</b> &#8377;5000 / Month</p>
+            <button type="button" onclick="selectTeacher('Homa Bano')">Apply Now</button>
+        </div>
+
+        <div class="card">
+            <img src="assets/default-teacher.png" alt="Krishna Teacher" class="teacher-image" loading="lazy">
+            <h3>Krishna</h3>
+            <p><b>Qualification:</b> B.A. Hindi and Sanskrit + B.Ed.</p>
+            <p><b>Subject:</b> Hindi and Sanskrit</p>
+            <p><b>Classes:</b> 1 to 10</p>
+            <p><b>Experience:</b> 15 Years</p>
+            <p><b>Location:</b> Hajipur</p>
+            <p><b>Fees:</b> &#8377;1000 / Month</p>
+            <button type="button" onclick="selectTeacher('Krishna')">Apply Now</button>
+        </div>
+
+        <div class="card">
+            <img src="assets/default-teacher.png" alt="Varun Teacher" class="teacher-image" loading="lazy">
+            <h3>Varun</h3>
+            <p><b>Qualification:</b> Computer + B.Ed.</p>
+            <p><b>Subject:</b> Computer</p>
+            <p><b>Classes:</b> 1 to 10</p>
+            <p><b>Experience:</b> 4 Years</p>
+            <p><b>Location:</b> Nayaganja</p>
+            <p><b>Fees:</b> &#8377;1000 / Month</p>
+            <button type="button" onclick="selectTeacher('Varun')">Apply Now</button>
+        </div>
+    </div>
+</section>
+
+<!-- TEACHER REGISTRATION SECTION -->
+<section id="teacherRegister" class="page-view hidden">
+    <h2>Teacher Registration</h2>
+    <p>Teachers can submit their details here.</p>
+
+    <form id="teacherForm" onsubmit="registerTeacher(event)">
+        <input type="text" id="tname" placeholder="Teacher Full Name" required>
+        <input type="text" id="qualification" placeholder="Your Qualification" required>
+        <input type="text" id="tsubject" placeholder="Your Subject" required>
+        <input type="text" id="tclasses" placeholder="Classes You Teach" required>
+        <input type="text" id="experience" placeholder="Teaching Experience" required>
+        <input type="text" id="tlocation" placeholder="Your Location" required>
+        <input type="number" id="fees" placeholder="Monthly Fees" min="0" required>
+        <input type="tel" id="tphone" placeholder="Mobile Number" inputmode="tel" required>
+
+        <label for="teacherPhoto">Upload Your Profile Photo:</label>
+        <input type="file" id="teacherPhoto" accept="image/*" required>
+
+        <textarea id="tdetails" placeholder="About Yourself"></textarea>
+        <button type="submit">Submit Teacher Registration</button>
+    </form>
+</section>
+
+<!-- STUDENT APPLICATION SECTION -->
+<section id="apply" class="page-view hidden">
+    <h2>Apply for a Teacher</h2>
+
+    <form onsubmit="applyTeacher(event)">
+        <input type="text" id="student" placeholder="Student Name" required>
+        <input type="tel" id="phone" placeholder="Your Mobile Number" inputmode="tel" required>
+        <input type="text" id="location" placeholder="Your City / Address" required>
+
+        <select id="teacher" required>
+            <option value="">Select Teacher</option>
+            <option value="Shubhash">Shubhash</option>
+            <option value="Arun">Arun</option>
+            <option value="Bishal Mishra">Bishal Mishra</option>
+            <option value="Manish Kumar">Manish Kumar</option>
+            <option value="Puja">Puja</option>
+            <option value="Sagorika">Sagorika</option>
+            <option value="Homa Bano">Homa Bano</option>
+            <option value="Krishna">Krishna</option>
+            <option value="Varun">Varun</option>
+        </select>
+
+        <select id="class" required>
+            <option value="">Select Class</option>
+            <option value="Class 1-5">Class 1-5</option>
+            <option value="Class 6-8">Class 6-8</option>
+            <option value="Class 9-10">Class 9-10</option>
+            <option value="Class 11-12">Class 11-12</option>
+            <option value="Competitive Exams">Competitive Exams</option>
+        </select>
+
+        <input type="text" id="subject" placeholder="Required Subject" required>
+        <textarea id="message" placeholder="Additional Details"></textarea>
+        <button type="submit">Submit Application</button>
+    </form>
+</section>
+
+<!-- TERMS AND CONDITIONS SECTION -->
+<section id="terms" class="page-view hidden">
+    <h2>Terms &amp; Conditions</h2>
+    <ul class="terms-list">
+        <li><b>Accurate Details:</b> Teachers and students/parents must provide true contact, subject, class, and qualification information.</li>
+        <li><b>Tuition Fees &amp; Schedule:</b> Monthly fees listed on profiles are for reference; class schedules, online/home mode, and payment terms are confirmed directly.</li>
+        <li><b>Safe &amp; Respectful Conduct:</b> All users must follow respectful communication and safety standards during tuition sessions.</li>
+        <li><b>Platform Rights:</b> TEACHER PROVIDER may update listings, moderate submissions, or revise terms at any time.</li>
+    </ul>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>TEACHER PROVIDER &copy; 2026</p>
+    <p>Contact / WhatsApp: 9934204949</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
